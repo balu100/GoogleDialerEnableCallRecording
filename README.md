@@ -1,10 +1,14 @@
 # Google Phone call recording patches (Dev version)
 
+> [!CAUTION]
+> ## Two-sided call recording currently fails on my POCO X8 Pro Max
+> On HyperOS `OS4.0.7.0.XPLEUXM` with Google Phone `248.0.1022333004`, the patched clone opens and shows **Record**. When I start recording, Android denies the clone access to the direct `VOICE_CALL` audio stream even when the clone is the default phone app. The log shows `missing perms for source 4`. Android reserves `CAPTURE_AUDIO_OUTPUT` for system components. [Android documentation](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_CALL)
+
 [![Release workflow](https://github.com/balu100/GoogleDialerEnableCallRecording/actions/workflows/release.yml/badge.svg)](https://github.com/balu100/GoogleDialerEnableCallRecording/actions/workflows/release.yml)
 
 Morphe patches for Google Phone's existing manual call recording availability gate and a renamed clone's rejected DroidGuard connection. Diagnostic strings and bytecode validation identify targets without hardcoded obfuscated class or method names. The bundle has no Shizuku dependency.
 
-The patch has been compiled and applied to Google Phone **241.0.991235506** (version code **20129558**). A separate rootless ADB test captured both participants on the tested HyperOS phone. Recording through the clone's own Record button still needs verification. The availability patch requires a working call-audio backend and the necessary Android permissions.
+The patch has been compiled and applied to Google Phone **241.0.991235506** (version code **20129558**). A separate rootless ADB test captured both participants on the tested HyperOS phone. On the tested POCO, the cloned app’s own Record button reaches an Android audio-permission error. The availability patch requires a working call-audio backend and the necessary Android permissions.
 
 ## Install
 
@@ -13,6 +17,10 @@ The patch has been compiled and applied to Google Phone **241.0.991235506** (ver
 3. Select **Enable call recording**, then use Morphe's patching and installation process.
 
 See [device testing and installation](docs/testing.md) for signing, privileged permissions, Root Mount and rollback details. The bundle enables manual recording; it does not include an automatic recording patch.
+
+## Experimental Google Phone 248 build
+
+The [Google Phone 248 test release](https://github.com/balu100/GoogleDialerEnableCallRecording/releases/tag/v1.2.0-phone248-test.1) adds two clone crash fixes and enables the manual **Record** button for `248.0.1022333004` (version code `20264708`). The release includes an importable Morphe `.mpp` and the required **Clone app** settings. The test build runs without a Shizuku or ADB helper.
 
 ## Available patches
 
@@ -65,7 +73,7 @@ See [device testing and installation](docs/testing.md) for signing, privileged p
 
 The availability override also bypasses the gate's feature flags and Fermat restriction. See the [technical analysis](docs/analysis.md) for its exact scope and remaining conditions.
 
-On the tested HyperOS device, the clone stays running after the DroidGuard repair but its direct recording request is rejected by Android's audio permission checks. A separate ADB test captured both participants during a complete active call, confirmed by playback. The ADB tool is a separate diagnostic; the project's goal is a standalone clone that records without an external helper. That standalone result remains unverified. See [recording failure and ADB test results](docs/recording-failure.md).
+On the tested HyperOS device, the clone stays running after the DroidGuard repair but its direct recording request is rejected by Android's audio permission checks. A separate ADB test captured both participants during a complete active call, confirmed by playback. The ADB tool is a separate diagnostic; the project's goal is a standalone clone that records without an external helper. Standalone two-sided recording failed on this tested setup. See [recording failure and ADB test results](docs/recording-failure.md).
 
 ## Build
 
