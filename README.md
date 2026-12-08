@@ -20,7 +20,7 @@ See [device testing and installation](docs/testing.md) for signing, privileged p
 
 ## Experimental Google Phone 248 build
 
-The [Google Phone 248 test release](https://github.com/balu100/GoogleDialerEnableCallRecording/releases/tag/v1.2.0-phone248-test.1) adds two clone crash fixes and enables the manual **Record** button for `248.0.1022333004` (version code `20264708`). The release includes an importable Morphe `.mpp` and the required **Clone app** settings. The test build runs without a Shizuku or ADB helper.
+The [Google Phone 248 test release](https://github.com/balu100/GoogleDialerEnableCallRecording/releases/tag/v1.2.0-phone248-test.2) supports `248.0.1022333004` (version code `20264708`). In Morphe, enable **Pre-release patches** for this GitHub source and tap **Update**, or import the release’s `.mpp` as a local source. **Clone Google Phone and enable call recording (248 test)** creates the separate `com.google.android.dialer.morphe` app and applies the recording and crash fixes in one step. The clone runs without a Shizuku or ADB helper.
 
 ## Available patches
 
